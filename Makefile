@@ -1,4 +1,4 @@
-APP_NAME  = backend-raffle
+APP_NAME  = backend-activities
 
 GIT_TAG = $(shell git describe --tags `git rev-list --tags --max-count=1`)
 
