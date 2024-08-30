@@ -1,5 +1,10 @@
 package models
 
+import (
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"time"
+)
+
 const (
 	VISTA = iota
 	CORRIENTE
@@ -7,25 +12,50 @@ const (
 )
 
 type AccountDetails struct {
-	Name          string
-	Identity      string
-	Email         string
-	Type          int
-	Bank          string
-	AccountNumber string
+	Name          string `json:"name,omitempty" bson:"name"`
+	Identity      string `json:"identity,omitempty" bson:"identity"`
+	Email         string `json:"email,omitempty" bson:"email"`
+	Type          int    `json:"type,omitempty" bson:"type"`
+	Bank          string `json:"bank,omitempty" bson:"bank"`
+	AccountNumber string `json:"accountNumber,omitempty" bson:"accountNumber"`
+	//A raw json string with additional data
 }
 
 type Activity struct {
-	Id             primitive.Id
-	Name           string
-	Description    string
-	AccountDetails AccountDetails
-	Items          []Item
+	Id             primitive.ObjectID `json:"id,omitempty" bson:"_id,omitempty"`
+	Name           string             `json:"name,omitempty" bson:"name"`
+	Description    string             `json:"description,omitempty" bson:"description"`
+	AccountDetails AccountDetails     `json:"accountDetails" bson:"accountDetails"`
+	Items          []Item             `json:"items,omitempty" bson:"items"`
+	CreatedAt      time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt      time.Time          `json:"UpdatedAt" bson:"updatedAt"`
+	ActivityDate   time.Time          `json:"activityDate" bson:"activityDate"`
+	Extras         string             `json:"extras,omitempty" bson:"extras"`
 }
 
 type Item struct {
-	Name        string
-	Description string
-	Price       int
-	Discount    int
+	Id          primitive.ObjectID `json:"id,omitempty" bson:"_id,omitempty"`
+	Name        string             `json:"name,omitempty" bson:"name"`
+	Description string             `json:"description,omitempty" bson:"description"`
+	Price       int                `json:"price,omitempty" bson:"price"`
+	Discount    int                `json:"discount,omitempty" bson:"discount"`
+}
+
+type Ticket struct {
+	Id          primitive.ObjectID `json:"id,omitempty" bson:"id"`
+	ActivityId  primitive.ObjectID `json:"activityId,omitempty" bson:"activityId"`
+	Name        string             `json:"name,omitempty" bson:"name"`
+	Description []DescriptionItem  `json:"description,omitempty" bson:"description"`
+	Total       int                `json:"total,omitempty" bson:"total"`
+	Payed       bool               `json:"payed,omitempty" bson:"payed"`
+	Lodge       string             `json:"lodge,omitempty" bson:"lodge"`
+	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	PaymentDate time.Time          `json:"payment_date" bson:"paymentDate"`
+}
+
+type DescriptionItem struct {
+	Qty      int  `json:"qty,omitempty" bson:"qty"`
+	ItemId   Item `json:"item" bson:"item"`
+	Subtotal int  `json:"subtotal,omitempty" bson:"subtotal"`
 }
