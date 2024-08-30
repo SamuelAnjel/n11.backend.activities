@@ -1,0 +1,15 @@
+APP_NAME  = backend-raffle
+
+GIT_TAG = $(shell git describe --tags `git rev-list --tags --max-count=1`)
+
+run:
+	go run main.go
+
+build:
+	go test ./...
+	docker build -t samuelanjel/$(APP_NAME):$(GIT_TAG) .
+
+push:
+	docker push samuelanjel/$(APP_NAME):$(GIT_TAG)
+
+bp: build push
