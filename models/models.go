@@ -42,7 +42,9 @@ type Item struct {
 }
 
 type Ticket struct {
-	Id          primitive.ObjectID `json:"id,omitempty" bson:"id"`
+	Id          primitive.ObjectID `json:"id,omitempty" bson:"_id"`
+	Number      int                `json:"number" bson:"number"`
+	Deleted     bool               `json:"deleted" bson:"deleted"`
 	ActivityId  primitive.ObjectID `json:"activityId,omitempty" bson:"activityId"`
 	Name        string             `json:"name,omitempty" bson:"name"`
 	Description []DescriptionItem  `json:"description,omitempty" bson:"description"`
@@ -51,11 +53,11 @@ type Ticket struct {
 	Lodge       string             `json:"lodge,omitempty" bson:"lodge"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
-	PaymentDate time.Time          `json:"payment_date" bson:"paymentDate"`
+	PaymentDate time.Time          `json:"paymentDate" bson:"paymentDate"`
 }
 
 type DescriptionItem struct {
 	Qty      int  `json:"qty,omitempty" bson:"qty"`
-	ItemId   Item `json:"item" bson:"item"`
+	Item     Item `json:"item" bson:"item"`
 	Subtotal int  `json:"subtotal,omitempty" bson:"subtotal"`
 }

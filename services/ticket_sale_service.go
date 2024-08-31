@@ -9,13 +9,19 @@ import (
 )
 
 type TicketSaleService struct {
-	repo *repositories.TicketSaleRepository
+	repo    *repositories.TicketSaleRepository
+	counter *CounterService
 }
 
 func (s TicketSaleService) Create(ticket models.Ticket) error {
 	ticket.Id = primitive.NewObjectID()
 	ticket.CreatedAt = time.Now()
 	ticket.UpdatedAt = time.Now()
+	count, err := s.counter.GetNextValue(ticket.ActivityId.String())
+	if err != nil {
+		return err
+	}
+	ticket.Number = count
 	if ticket.Payed {
 		ticket.PaymentDate = time.Now()
 	}
@@ -28,7 +34,7 @@ func (s TicketSaleService) FindAll(id string, filter *criteria.Criteria) (*[]mod
 		return nil, err
 	}
 	filter.Filters = append(filter.Filters, criteria.Filter{
-		Field:    "_id",
+		Field:    "activityId",
 		Operator: "eq",
 		Value:    hexId,
 	})
@@ -56,6 +62,6 @@ func (s TicketSaleService) Delete(id string) error {
 	return s.repo.Delete(hexId)
 }
 
-func NewTicketSaleService(repo *repositories.TicketSaleRepository) *TicketSaleService {
-	return &TicketSaleService{repo}
+func NewTicketSaleService(repo *repositories.TicketSaleRepository, counterService *CounterService) *TicketSaleService {
+	return &TicketSaleService{repo, counterService}
 }

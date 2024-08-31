@@ -29,7 +29,8 @@ func main() {
 	activitiesHandler.RegisterRoutes(router)
 
 	ticketSaleRepository := repositories.NewTicketSaleRepository(db)
-	ticketSaleService := services.NewTicketSaleService(ticketSaleRepository)
+	counterRepo := repositories.NewCounterRepository(db)
+	ticketSaleService := services.NewTicketSaleService(ticketSaleRepository, services.NewCounterService(counterRepo))
 	ticketSaleHandler := handlers.NewTicketSaleHandler(ticketSaleService)
 	ticketSaleHandler.RegisterRoutes(router)
 

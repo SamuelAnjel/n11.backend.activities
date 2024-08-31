@@ -3,6 +3,7 @@ package repositories
 import (
 	"activities/models"
 	"context"
+	"fmt"
 	criteria "github.com/turispro/go_criteria"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -20,13 +21,23 @@ type ActivitiesRepository struct {
 
 func (r *ActivitiesRepository) FindAll(criteria *criteria.Criteria) (*[]models.Activity, error) {
 	coll := r.client.Database(DB).Collection(COLLECTION)
+	criteria.FieldMap = map[string]string{
+		"id": "_id",
+	}
+	criteria.Hydrators = map[string]func(value any) any{
+		"id": func(id any) any {
+			hexId, _ := primitive.ObjectIDFromHex(id.(string))
+			return hexId
+		},
+	}
 	filter, options := criteria.ToBson()
+	fmt.Println(filter)
 	cursor, err := coll.Find(context.TODO(), filter, options)
 	if err != nil {
 		return nil, err
 	}
 	activities := make([]models.Activity, 0)
-	if err := cursor.Decode(&activities); err != nil {
+	if err := cursor.All(context.TODO(), &activities); err != nil {
 		return nil, err
 	}
 	return &activities, nil

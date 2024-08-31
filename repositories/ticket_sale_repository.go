@@ -3,6 +3,7 @@ package repositories
 import (
 	"activities/models"
 	"context"
+	"fmt"
 	criteria "github.com/turispro/go_criteria"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -23,13 +24,14 @@ func (r TicketSaleRepository) Save(ticket models.Ticket) error {
 
 func (r TicketSaleRepository) FindAll(criteria *criteria.Criteria) (*[]models.Ticket, error) {
 	filter, opts := criteria.ToBson()
+	fmt.Println(filter)
 	coll := r.client.Database(DB).Collection(TicketCollection)
 	cursor, err := coll.Find(context.TODO(), filter, opts)
 	if err != nil {
 		return nil, err
 	}
 	tickets := make([]models.Ticket, 0)
-	err = cursor.Decode(&tickets)
+	err = cursor.All(context.TODO(), &tickets)
 	return &tickets, err
 }
 
@@ -39,11 +41,11 @@ func (r TicketSaleRepository) Update(ticket models.Ticket) error {
 	update := bson.D{{
 		"$set", bson.M{
 			"name":        ticket.Name,
+			"deleted":     ticket.Deleted,
 			"description": ticket.Description,
 			"total":       ticket.Total,
 			"payed":       ticket.Payed,
 			"lodge":       ticket.Lodge,
-			"createdAt":   ticket.CreatedAt,
 			"updatedAt":   ticket.UpdatedAt,
 			"paymentDate": ticket.PaymentDate,
 		},
