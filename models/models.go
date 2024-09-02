@@ -42,18 +42,19 @@ type Item struct {
 }
 
 type Ticket struct {
-	Id          primitive.ObjectID `json:"id,omitempty" bson:"_id"`
-	Number      int                `json:"number" bson:"number"`
-	Deleted     bool               `json:"deleted" bson:"deleted"`
-	ActivityId  primitive.ObjectID `json:"activityId,omitempty" bson:"activityId"`
-	Name        string             `json:"name,omitempty" bson:"name"`
-	Description []DescriptionItem  `json:"description,omitempty" bson:"description"`
-	Total       int                `json:"total,omitempty" bson:"total"`
-	Payed       bool               `json:"payed,omitempty" bson:"payed"`
-	Lodge       string             `json:"lodge,omitempty" bson:"lodge"`
-	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
-	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
-	PaymentDate time.Time          `json:"paymentDate" bson:"paymentDate"`
+	Id           primitive.ObjectID `json:"id,omitempty" bson:"_id"`
+	Number       int                `json:"number" bson:"number"`
+	Deleted      bool               `json:"deleted" bson:"deleted"`
+	ActivityId   primitive.ObjectID `json:"activityId,omitempty" bson:"activityId"`
+	ActivityName string             `json:"activityName,omitempty" bson:"activityName"`
+	Name         string             `json:"name,omitempty" bson:"name"`
+	Description  []DescriptionItem  `json:"description,omitempty" bson:"description"`
+	Total        int                `json:"total,omitempty" bson:"total"`
+	Payed        bool               `json:"payed,omitempty" bson:"payed"`
+	Lodge        string             `json:"lodge,omitempty" bson:"lodge"`
+	CreatedAt    time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt    time.Time          `json:"updatedAt" bson:"updatedAt"`
+	PaymentDate  time.Time          `json:"paymentDate" bson:"paymentDate"`
 }
 
 type DescriptionItem struct {
