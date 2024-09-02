@@ -16,10 +16,18 @@ type TicketSaleRepository struct {
 	client *mongo.Client
 }
 
-func (r TicketSaleRepository) Save(ticket models.Ticket) error {
+func (r TicketSaleRepository) Save(ticket models.Ticket) (models.Ticket, error) {
 	coll := r.client.Database(DB).Collection(TicketCollection)
-	_, err := coll.InsertOne(context.TODO(), ticket)
-	return err
+	var savedTicket models.Ticket
+	result, err := coll.InsertOne(context.TODO(), ticket)
+	if err != nil {
+		return savedTicket, err
+	}
+	filter := bson.M{"_id": result.InsertedID.(primitive.ObjectID)}
+	if err := coll.FindOne(context.TODO(), filter).Decode(&savedTicket); err != nil {
+		return savedTicket, err
+	}
+	return savedTicket, nil
 }
 
 func (r TicketSaleRepository) FindAll(criteria *criteria.Criteria) (*[]models.Ticket, error) {

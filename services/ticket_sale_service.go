@@ -13,13 +13,13 @@ type TicketSaleService struct {
 	counter *CounterService
 }
 
-func (s TicketSaleService) Create(ticket models.Ticket) error {
+func (s TicketSaleService) Create(ticket models.Ticket) (models.Ticket, error) {
 	ticket.Id = primitive.NewObjectID()
 	ticket.CreatedAt = time.Now()
 	ticket.UpdatedAt = time.Now()
 	count, err := s.counter.GetNextValue(ticket.ActivityId.String())
 	if err != nil {
-		return err
+		return models.Ticket{}, err
 	}
 	ticket.Number = count
 	if ticket.Payed {

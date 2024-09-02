@@ -43,11 +43,12 @@ func (t *TicketSaleHandler) createTicket(c *gin.Context) {
 		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	if err := t.service.Create(ticket); err != nil {
+	result, err := t.service.Create(ticket)
+	if err != nil {
 		c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-	c.Status(http.StatusCreated)
+	c.JSON(http.StatusCreated, result)
 }
 
 func (t *TicketSaleHandler) updateTicket(c *gin.Context) {
