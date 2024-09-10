@@ -40,6 +40,7 @@ func (r TicketSaleRepository) FindAll(criteria *criteria.Criteria) (*[]models.Ti
 	}
 	tickets := make([]models.Ticket, 0)
 	err = cursor.All(context.TODO(), &tickets)
+	fmt.Println(tickets)
 	return &tickets, err
 }
 

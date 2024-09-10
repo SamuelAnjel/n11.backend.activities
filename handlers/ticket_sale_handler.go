@@ -20,6 +20,7 @@ func (t *TicketSaleHandler) RegisterRoutes(router *gin.Engine) {
 	ts := router.Group("/api/v1/activities")
 	{
 		ts.GET("/:id/tickets", t.findAll)
+		ts.GET("/:id/excel", t.generateExcel)
 		ts.POST("/ticket-sale", t.createTicket)
 		ts.PUT("ticket-sale/:id", t.updateTicket)
 		ts.DELETE("ticket-sale/:id", t.deleteTicket)
@@ -72,4 +73,21 @@ func (t *TicketSaleHandler) deleteTicket(c *gin.Context) {
 		return
 	}
 	c.Status(http.StatusNoContent)
+}
+
+func (t *TicketSaleHandler) generateExcel(c *gin.Context) {
+	id := c.Param("id")
+	extended := c.Query("extended")
+	excel, err := t.service.GenerateExcel(id, extended)
+	if err != nil {
+		c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.Header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	c.Header("Content-Disposition", "attachment;filename=reporte_vouchers.xlsx")
+	c.Header("File-Name", "reporte_vouchers.xlsx")
+	if err := excel.Write(c.Writer); err != nil {
+		c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
 }
