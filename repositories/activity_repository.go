@@ -3,7 +3,6 @@ package repositories
 import (
 	"activities/models"
 	"context"
-	"fmt"
 	criteria "github.com/turispro/go_criteria"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -31,7 +30,6 @@ func (r *ActivitiesRepository) FindAll(criteria *criteria.Criteria) (*[]models.A
 		},
 	}
 	filter, options := criteria.ToBson()
-	fmt.Println(filter)
 	cursor, err := coll.Find(context.TODO(), filter, options)
 	if err != nil {
 		return nil, err

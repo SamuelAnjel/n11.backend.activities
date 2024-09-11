@@ -40,7 +40,6 @@ func (r TicketSaleRepository) FindAll(criteria *criteria.Criteria) (*[]models.Ti
 	}
 	tickets := make([]models.Ticket, 0)
 	err = cursor.All(context.TODO(), &tickets)
-	fmt.Println(tickets)
 	return &tickets, err
 }
 
@@ -49,14 +48,16 @@ func (r TicketSaleRepository) Update(ticket models.Ticket) error {
 	filter := bson.M{"_id": ticket.Id}
 	update := bson.D{{
 		"$set", bson.M{
-			"name":        ticket.Name,
-			"deleted":     ticket.Deleted,
-			"description": ticket.Description,
-			"total":       ticket.Total,
-			"payed":       ticket.Payed,
-			"lodge":       ticket.Lodge,
-			"updatedAt":   ticket.UpdatedAt,
-			"paymentDate": ticket.PaymentDate,
+			"name":           ticket.Name,
+			"deleted":        ticket.Deleted,
+			"description":    ticket.Description,
+			"total":          ticket.Total,
+			"payed":          ticket.Payed,
+			"lodge":          ticket.Lodge,
+			"updatedAt":      ticket.UpdatedAt,
+			"paymentDate":    ticket.PaymentDate,
+			"paymentMethods": ticket.PaymentMethods,
+			"closed":         ticket.Closed,
 		},
 	}}
 	_, err := coll.UpdateOne(context.TODO(), filter, update)

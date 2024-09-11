@@ -50,7 +50,7 @@ func (s TicketSaleService) Update(id string, ticket models.Ticket) error {
 	}
 	ticket.Id = hexId
 	ticket.UpdatedAt = time.Now()
-	if ticket.Payed {
+	if ticket.Payed && ticket.PaymentDate.Year() == 1 {
 		ticket.PaymentDate = time.Now()
 	}
 	return s.repo.Update(ticket)
@@ -122,7 +122,7 @@ func generateExtendedExcel(res *[]models.Ticket) *excelize.File {
 			f.SetCellValue(sheet, "H"+strconv.Itoa(rowIndex), t.PaymentDate)
 			f.SetCellValue(sheet, "I"+strconv.Itoa(rowIndex), t.Closed)
 			f.SetCellValue(sheet, "J"+strconv.Itoa(rowIndex), t.UpdatedAt)
-			f.SetCellValue(sheet, "K"+strconv.Itoa(rowIndex), t.PaymentMethod)
+			f.SetCellValue(sheet, "K"+strconv.Itoa(rowIndex), t.PaymentMethods)
 		}
 	}
 	return f
@@ -157,7 +157,7 @@ func generateExcel(res *[]models.Ticket) *excelize.File {
 		f.SetCellValue(sheet, "G"+strconv.Itoa(rowIndex), t.Closed)
 		f.SetCellValue(sheet, "H"+strconv.Itoa(rowIndex), t.UpdatedAt)
 		f.SetCellValue(sheet, "I"+strconv.Itoa(rowIndex), t.Total)
-		f.SetCellValue(sheet, "J"+strconv.Itoa(rowIndex), t.PaymentMethod)
+		f.SetCellValue(sheet, "J"+strconv.Itoa(rowIndex), t.PaymentMethods)
 	}
 	return f
 }
