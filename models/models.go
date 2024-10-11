@@ -66,7 +66,9 @@ type Ticket struct {
 }
 
 type DescriptionItem struct {
-	Qty      int  `json:"qty,omitempty" bson:"qty"`
-	Item     Item `json:"item" bson:"item"`
-	Subtotal int  `json:"subtotal,omitempty" bson:"subtotal"`
+	Qty          int  `json:"qty,omitempty" bson:"qty"`
+	Item         Item `json:"item" bson:"item"`
+	Subtotal     int  `json:"subtotal,omitempty" bson:"subtotal"`
+	DeliveredQty int  `json:"deliveredQty,omitempty" bson:"deliveredQty"`
+	Delivered    bool `json:"delivered,omitempty" bson:"delivered"`
 }

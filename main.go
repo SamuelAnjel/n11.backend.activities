@@ -16,6 +16,7 @@ func init() {
 		log.Println(err)
 	}
 }
+
 func main() {
 	router := gin.Default()
 	router.Use(cors.Default())
