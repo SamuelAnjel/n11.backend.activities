@@ -7,7 +7,7 @@ run:
 
 build:
 	go test ./...
-	docker build -t samuelanjel/$(APP_NAME):$(GIT_TAG) . --platform=linux/arm64
+	docker buildx build -o type=docker --platform=linux/arm64 -t samuelanjel/$(APP_NAME):$(GIT_TAG) .
 
 push:
 	docker push samuelanjel/$(APP_NAME):$(GIT_TAG)
